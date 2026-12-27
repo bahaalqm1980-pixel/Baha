@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بهاء وجميلة ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;font-family:Tahoma;color:white;
+ background:linear-gradient(145deg,#251a30,#704258,#bd8493);
+}
+.page{width:90%;max-width:420px;padding:25px}
+h1{font-size:43px;color:#ffe3ce}
+h2{font-size:29px;line-height:1.8}
+p{font-size:18px;color:#ffe1e7;line-height:2}
+button,.nextButton{
+ display:inline-block;border:0;border-radius:35px;padding:16px 35px;
+ font-size:20px;color:#623449;
+ background:linear-gradient(135deg,#ffe5c9,#e8a7b6);
+ cursor:pointer;
+}
+#page2{display:none}
+#showPage2{position:absolute;opacity:0;width:1px;height:1px}
+#showPage2:checked ~ #page1{display:none}
+#showPage2:checked ~ #page2{display:block}
+.heart{
+ font-size:110px;cursor:pointer;
+ display:inline-block;
+ animation:pulse 1.2s infinite;
+ filter:drop-shadow(0 0 18px #ff7d9e);
+}
+@keyframes pulse{50%{transform:scale(1.2)}}
+audio{width:100%;max-width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="showPage2" aria-label="عرض الصفحة الثانية">
+<div class="page" id="page1">
+<h1>جميلة</h1>
+<h2>اتقي الله في بهاء</h2>
+<p>كلمة من القلب ❤️</p>
+<label for="showPage2" class="nextButton">اضغطي هنا</label>
+</div>
+
+<div class="page" id="page2">
+<h1>بهاء ❤️ جميلة</h1>
+<p>اللهم اجمع بين قلبينا على الخير والحلال</p>
+<div class="heart" onclick="playSong()">❤️</div>
+<p>اضغطي على قلب الحب لسماع الأنشودة</p>
+<audio id="song" preload="metadata" controls>
+ <source src="nasheed.mp3" type="audio/mpeg">
+ متصفحك لا يدعم تشغيل الصوت.
+</audio>
+<p>بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
+</div>
+
+<script>
+function playSong(){
+ const audio = document.getElementById('song');
+ if (!audio) return;
+ if (audio.paused) {
+   audio.play().catch(function(){
+     alert('اضغطي على زر التشغيل في مشغل الأنشودة أسفل القلب.');
+   });
+ } else {
+   audio.pause();
+ }
+}
+</script>
+</body>
+</html>
